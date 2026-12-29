@@ -1,0 +1,66 @@
+.tour-dialog,
+.tour-dialog[open] {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.tour-dialog[open]::backdrop { background: transparent; }
+.tour-dialog:has(.tour-highlight[hidden]) { background: #0c1b13b3; }
+
+.tour-highlight {
+  position: absolute;
+  border: 2px solid #d9f096;
+  border-radius: 13px;
+  box-shadow: 0 0 0 200vmax #0c1b13b3;
+}
+
+.tour-panel {
+  position: absolute;
+  width: min(calc(100% - 24px), 345px);
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 8px 24px #0a15136b;
+}
+
+.tour-header,
+.tour-controls { display: flex; align-items: center; }
+.tour-header { gap: 8px; margin-top: -3px; }
+.tour-controls { justify-content: flex-end; gap: 8px; }
+.tour-counter {
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+}
+.tour-skip {
+  min-height: 44px;
+  padding: 0 7px;
+  margin-inline-start: auto;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font-size: .9rem;
+  font-weight: 670;
+}
+.tour-tap-hint { color: var(--muted); font-size: .8rem; }
+.tour-title { margin: 0 0 8px; font-size: 1.32rem; line-height: 1.35; }
+.tour-description { margin: 0 0 15px; font-size: .98rem; line-height: 1.55; overflow-wrap: anywhere; }
+.tour-controls .primary,
+.tour-controls .plain-button { min-height: 44px; padding-inline: 14px; font-size: .94rem; }
+.tour-controls .plain-button:disabled { opacity: .5; pointer-events: none; }

@@ -1,0 +1,21 @@
+plugins {
+    id 'com.android.application' version '8.6.1'
+}
+
+android {
+    namespace 'com.capture.testreader'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.capture.testreader'
+        minSdk 30
+        targetSdk 34
+        versionCode 1
+        versionName '0.1-test-only'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

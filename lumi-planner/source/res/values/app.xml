@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lumi日程</string>
+    <string name="open_app">打开%1$s</string>
+    <string name="manage_reminder_permissions">请在系统设置中管理%1$s的提醒权限。</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#5C3E91</item>
+        <item name="android:windowBackground">#F7F4FB</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:statusBarColor">#F7F4FB</item>
+        <item name="android:navigationBarColor">#F7F4FB</item>
+    </style>
+</resources>

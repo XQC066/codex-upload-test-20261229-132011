@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lumi自动截图</string>
+    <string name="capture_service_summary">手动截图与自动批量截图</string>
+    <string name="capture_service_description">从悬浮窗手动截图，或由你启动批量任务后截图并点击已选位置。学习通自测支持自动点击下一题。图片保存在本机。</string>
+</resources>

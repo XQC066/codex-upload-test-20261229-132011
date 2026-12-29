@@ -1,0 +1,226 @@
+:root {
+  --paper: #f7f4fb;
+  --surface: #fffdfd;
+  --ink: #251935;
+  --muted: #665875;
+  --line: #e3d9f1;
+  --green: #5c3e91;
+  --lime: #ebd9ff;
+  --soft: #eee6f8;
+  --field-border: #aa96c2;
+  --control-line: #8f74af;
+  --on-accent: #fffaff;
+  --hero-start: #50327a;
+  --hero-end: #7650a1;
+  --hero-text: #fffaff;
+  --hero-muted: #f4e6ff;
+  --hero-ring: #8b6ba9;
+  --hero-center: #593782;
+  --hero-glow: #ead1ff42;
+  --press: #462d75;
+  --notice-back: #3e265c;
+  --shadow: #38205b12;
+  --backdrop: #241532ad;
+  --deadline-badge-bg: #eee7f6;
+  --deadline-badge-ink: #553b7f;
+  color: var(--ink);
+  background: var(--paper);
+  accent-color: var(--green);
+}
+
+:root[data-theme="dark"] {
+  --paper: #191422;
+  --surface: #261d33;
+  --ink: #f4ecfc;
+  --muted: #cbbbd9;
+  --line: #473957;
+  --green: #d7bdfb;
+  --lime: #f5dfff;
+  --soft: #352844;
+  --field-border: #8f7aa1;
+  --control-line: #aa94bf;
+  --on-accent: #2c1741;
+  --hero-start: #39274e;
+  --hero-end: #5a3d77;
+  --hero-ring: #785f8b;
+  --hero-center: #472f60;
+  --hero-glow: #d6afff36;
+  --press: #c0a0ec;
+  --notice-back: #4f3769;
+  --shadow: #0003;
+  --backdrop: #0e0917c4;
+  --dark-soft: var(--soft);
+  --dark-field-border: var(--field-border);
+  --dark-on-accent: var(--on-accent);
+  --deadline-badge-bg: #382a4b;
+  --deadline-badge-ink: #ede0fd;
+}
+
+.app > main { padding-top: 22px; }
+.page-heading { align-items: center; margin-bottom: 20px; }
+.today-date { margin-bottom: 7px; color: var(--muted); }
+.page-heading h1 { letter-spacing: .045em; }
+.page-tools .settings-toggle {
+  padding: 0;
+  border-color: var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+.page-tools .settings-toggle:active { background: var(--soft); }
+
+.progress-card,
+[data-theme="dark"] .progress-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto clamp(86px, 28vw, 132px);
+  gap: clamp(8px, 2.6vw, 16px);
+  align-items: center;
+  min-height: 128px;
+  padding: 16px 13px 16px clamp(14px, 4.7vw, 25px);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 23px;
+  background: linear-gradient(110deg, var(--hero-start), var(--hero-end));
+  color: var(--hero-text);
+  box-shadow: 0 6px 18px var(--shadow);
+}
+.progress-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 88% 63%, var(--hero-glow), transparent 38%),
+    radial-gradient(circle at 77% 19%, #f3deffaf 0 1.4px, transparent 2.2px),
+    radial-gradient(circle at 95% 27%, #f3deff9e 0 1.5px, transparent 2.4px),
+    radial-gradient(circle at 69% 75%, #f3deff64 0 1.1px, transparent 2px);
+  pointer-events: none;
+  content: "";
+}
+.progress-card h2, .progress-count span { color: var(--hero-muted); }
+.progress-count { flex-wrap: wrap; column-gap: 5px; row-gap: 2px; }
+.progress-count strong { font-size: clamp(1.9rem, 9vw, 3rem); overflow-wrap: anywhere; }
+.progress-count span { font-size: .875rem; white-space: nowrap; }
+.progress-ring,
+[data-theme="dark"] .progress-ring {
+  width: clamp(44px, 16vw, 66px);
+  height: auto;
+  aspect-ratio: 1;
+  background: conic-gradient(var(--lime) var(--angle), var(--hero-ring) 0);
+}
+.progress-ring span,
+[data-theme="dark"] .progress-ring span {
+  width: calc(100% - 8px);
+  height: auto;
+  aspect-ratio: 1;
+  color: var(--hero-text);
+  background: var(--hero-center);
+  font-size: .8rem;
+}
+.progress-mascot {
+  display: block;
+  align-self: end;
+  justify-self: end;
+  width: min(100%, 132px);
+  height: auto;
+  max-height: 132px;
+  margin-bottom: -13px;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 2px 7px #28173860);
+  pointer-events: none;
+  user-select: none;
+}
+
+.filters,
+.icon-button,
+.ai-activity,
+.long-advice,
+.long-countdown { background: var(--soft); }
+.filters {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+.filters button[aria-pressed="true"],
+[data-theme="dark"] .filters button[aria-pressed="true"] {
+  background: var(--surface);
+  box-shadow: 0 1px 5px var(--shadow);
+}
+.task { border-radius: 16px; box-shadow: 0 2px 7px var(--shadow); }
+.task-check[aria-pressed="false"] .check-mark,
+[data-theme="dark"] .task-check[aria-pressed="false"] .check-mark { border-color: var(--control-line); }
+.task-check[aria-pressed="true"] .check-mark::after { border-color: var(--on-accent); }
+.long-card, .long-add-empty, .empty {
+  border-color: var(--field-border);
+  background: var(--surface);
+}
+.long-check-row { border-top-color: var(--line); }
+.long-check-button:not([aria-pressed="true"]) { border-color: var(--field-border); }
+.clipboard-check {
+  border-color: var(--field-border);
+  background: var(--soft);
+}
+.clipboard-check::before {
+  border-color: var(--field-border);
+  background: var(--surface);
+}
+.editor-form input,
+.editor-form textarea,
+.editor-form select,
+.day-picker input,
+.long-habit-form input,
+.ai-field input,
+.ai-field select,
+.ai-field textarea { border-color: var(--field-border); }
+
+.actions {
+  background: var(--paper);
+  box-shadow: 0 -4px 18px var(--shadow);
+}
+.primary,
+.long-check-button[aria-pressed="true"] { color: var(--on-accent); }
+.primary:active,
+[data-theme="dark"] .primary:active { background: var(--press); }
+.screenshot-add { border-color: var(--line); background: var(--soft); }
+.message,
+[data-theme="dark"] .message {
+  color: var(--hero-text);
+  background: var(--notice-back);
+  box-shadow: 0 4px 14px var(--shadow);
+}
+.message .confirm-completion { color: #35204c; background: var(--lime); }
+:root dialog::backdrop,
+:root[data-theme="dark"] dialog::backdrop { background: var(--backdrop); }
+:root .tour-dialog[open]::backdrop { background: transparent; }
+.tour-dialog:has(.tour-highlight[hidden]) { background: var(--backdrop); }
+.tour-highlight {
+  border-color: #e5d1ff;
+  box-shadow: 0 0 0 200vmax var(--backdrop);
+}
+.tour-panel { box-shadow: 0 8px 24px #230f3d63; }
+
+.settings-about-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding: 10px 13px;
+  border-radius: 15px;
+  background: var(--soft);
+}
+.about-mascot {
+  flex: 0 0 auto;
+  order: 1;
+  width: clamp(60px, 23vw, 82px);
+  height: auto;
+  filter: drop-shadow(0 3px 7px var(--shadow));
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 350px) {
+  .progress-card,
+  [data-theme="dark"] .progress-card { min-height: 112px; padding-right: 9px; }
+  .progress-mascot { margin-bottom: -10px; }
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#f7f4fb">
+  <title>Lumi日程</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="longterm.css">
+  <link rel="stylesheet" href="ai.css">
+  <link rel="stylesheet" href="settings.css">
+  <link rel="stylesheet" href="onboarding.css">
+  <link rel="stylesheet" href="dragon-theme.css">
+  <script src="longterm.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="ai.js" defer></script>
+  <script src="settings.js" defer></script>
+  <script src="onboarding.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <main id="main">
+      <header class="page-heading">
+        <div>
+          <p id="today-date" class="today-date"></p>
+          <h1 id="app-title">Lumi日程</h1>
+        </div>
+        <div class="page-tools">
+          <button type="button" class="plain-button settings-toggle" id="open-settings" aria-label="设置">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 3.5 8.4 6l-2 .9-2.2-1.3-2 3.5 1.9 1.6v2.6l-1.9 1.6 2 3.5 2.2-1.3 2 .9.6 2.5h4l.6-2.5 2-.9 2.2 1.3 2-3.5-1.9-1.6v-2.6l1.9-1.6-2-3.5-2.2 1.3-2-.9L13 3.5z" transform="translate(1)"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section id="long-term" aria-label="长期任务"></section>
+      <section class="progress-card" aria-labelledby="progress-label">
+        <div>
+          <h2 id="progress-label">今日进度</h2>
+          <div class="progress-count"><strong id="done-count">0</strong><span id="total-count">/ 0 项</span></div>
+        </div>
+        <div class="progress-ring" aria-hidden="true"><span id="progress-percent">0%</span></div>
+        <img class="progress-mascot" src="dragon-planner.webp" width="384" height="384" alt="" aria-hidden="true">
+      </section>
+
+      <nav class="filters" id="filters" aria-label="筛选事项">
+        <button type="button" data-filter="today" aria-pressed="true">今天</button>
+        <button type="button" data-filter="all" aria-pressed="false">全部待办</button>
+      </nav>
+      <button type="button" class="plain-button completed-back" id="completed-back" hidden>‹ 返回待办</button>
+
+      <div class="day-picker" id="day-picker">
+        <button type="button" class="plain-button" id="previous-day" aria-label="前一天">‹</button>
+        <input type="date" id="view-date" aria-label="查看计划日期">
+        <button type="button" class="plain-button" id="next-day" aria-label="后一天">›</button>
+        <button type="button" class="plain-button" id="return-today" hidden>回到今天</button>
+      </div>
+      <p id="storage-error" class="storage-error" role="alert" hidden></p>
+      <p id="reminder-error" class="storage-error" role="status" hidden></p>
+      <div id="task-list"></div>
+      <p id="order-feedback" class="visually-hidden" role="status"></p>
+    </main>
+
+    <footer class="actions" id="task-actions">
+      <button type="button" class="primary add" id="add-task"><span class="plus" aria-hidden="true"></span>添加事项</button>
+      <button type="button" class="plain-button screenshot-add" id="ai-import">截图录入</button>
+      <button type="button" class="plain-button screenshot-add" id="audio-import">录音录入</button>
+    </footer>
+
+    <div id="message" class="message" hidden>
+      <span role="status" id="message-text"></span>
+      <div class="message-actions">
+        <button type="button" id="undo">撤销</button>
+        <button type="button" id="confirm-completion" class="confirm-completion" hidden>确认</button>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="task-form" class="editor-form">
+      <header class="editor-heading">
+        <h2 id="editor-title">添加事项</h2>
+        <button type="button" class="icon-button close" id="close-editor" aria-label="关闭"></button>
+      </header>
+      <label for="task-title">事项名称</label>
+      <input type="text" id="task-title" placeholder="例如：完成模电实验报告" maxlength="100" required>
+      <div class="editor-fields">
+        <div id="plan-fields">
+          <label for="plan-date">计划完成日期 <span>选填</span></label>
+          <div class="date-row">
+            <input type="date" id="plan-date" min="1900-01-01" max="9999-12-31">
+            <input type="time" id="plan-time" aria-label="计划完成时刻" disabled>
+          </div>
+        </div>
+        <label for="task-date">截止时间 <span id="due-optional">选填</span></label>
+        <div class="date-row">
+          <input type="date" id="task-date" min="1900-01-01" max="9999-12-31" aria-label="截止日期">
+          <input type="time" id="due-time" aria-label="截止时刻" disabled>
+        </div>
+      </div>
+      <label for="task-note">备注 <span>选填</span></label>
+      <textarea id="task-note" rows="3" maxlength="1000" placeholder="记下要带的材料或下一步"></textarea>
+      <fieldset class="reminder-fields">
+        <legend>提醒</legend>
+        <label class="switch-label"><input type="checkbox" id="notice-enabled" aria-describedby="notice-help" checked> 单次通知</label>
+        <div id="notice-lead-field" class="notice-lead-field">
+          <label for="notice-lead-hours">提前小时数</label>
+          <input type="number" id="notice-lead-hours" inputmode="decimal" min="0.01" step="any" value="2" required aria-describedby="notice-help">
+        </div>
+        <p id="notice-help" class="field-hint" aria-live="polite"></p>
+        <label for="alarm-mode">持续响铃</label>
+        <select id="alarm-mode">
+          <option value="off">关闭</option>
+          <option value="default">截止日期前一天中午 12:00</option>
+          <option value="custom">自选响铃时间</option>
+        </select>
+        <input type="datetime-local" id="alarm-at" aria-label="响铃时间" hidden>
+        <p id="alarm-help" class="field-hint"></p>
+      </fieldset>
+      <p id="editor-error" class="editor-error" role="alert" hidden></p>
+      <div class="editor-actions">
+        <button type="button" id="delete-task" class="danger" hidden>删除</button>
+        <button type="submit" class="primary" id="save-task">添加</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="reminders-dialog" aria-labelledby="reminders-title">
+    <div class="editor-form">
+      <header class="editor-heading">
+        <h2 id="reminders-title">提醒设置</h2>
+        <button type="button" class="icon-button close" id="close-reminders" aria-label="关闭提醒设置"></button>
+      </header>
+      <label class="switch-label digest-control">
+        <input type="checkbox" id="digest-enabled" checked> 每天 07:00 推送待办摘要
+      </label>
+      <p class="field-hint">包括今日计划或到期的事项，以及有未来截止时间但尚未安排日期的普通待办。</p>
+      <p id="reminders-status"></p>
+      <div class="permission-buttons">
+        <button type="button" class="plain-button" id="permission-notice">开启通知</button>
+        <button type="button" class="plain-button" id="system-notice-settings">打开系统通知设置</button>
+        <button type="button" class="plain-button" id="permission-exact">允许精确提醒</button>
+        <button type="button" class="plain-button" id="permission-fullscreen">允许锁屏全屏显示</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="order-dialog" aria-labelledby="order-title">
+    <div class="editor-form">
+      <header class="editor-heading">
+        <h2 id="order-title"></h2>
+        <button type="button" class="icon-button close" id="close-order" aria-label="关闭排序"></button>
+      </header>
+      <div class="permission-buttons">
+        <button type="button" class="plain-button" id="order-up">上移一项</button>
+        <button type="button" class="plain-button" id="order-down">下移一项</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

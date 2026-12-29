@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:label="Lumi 通用截图测试阅读器"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity android:name=".TestReaderActivity" android:exported="true"
+            android:screenOrientation="portrait" android:launchMode="singleTop" />
+    </application>
+</manifest>

@@ -1,0 +1,4 @@
+/build/
+/signing-password.txt
+/signing.p12
+__pycache__/
