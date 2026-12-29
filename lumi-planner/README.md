@@ -19,3 +19,7 @@ python .\build.py 'C:\路径\到\JDK\bin'
 ```
 
 构建产物在 `source/build/qingdan.apk`。构建脚本首次运行会生成本地签名。自行构建的 APK 若使用不同签名，无法覆盖安装仓库中发布的 APK。
+
+## 许可证
+
+Lumi 日程的原创代码及文档采用 MIT 许可证。详见 [LICENSE](../LICENSE)。第三方组件（包括随 APK 分发的依赖）仍适用各自的许可条款。

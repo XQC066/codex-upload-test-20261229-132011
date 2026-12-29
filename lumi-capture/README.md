@@ -20,3 +20,7 @@
 ```
 
 构建结果位于 `source/app/build/outputs/apk/debug/app-debug.apk`。macOS 或 Linux 下使用 `sh ./gradlew :app:assembleDebug`。
+
+## 许可证
+
+Lumi 自动截图的原创代码及文档采用 MIT 许可证。详见 [LICENSE](../LICENSE)。第三方组件（包括随 APK 分发的依赖）仍适用各自的许可条款。
